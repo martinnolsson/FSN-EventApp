@@ -382,6 +382,93 @@
     }, 180);
   }
 
+  var deferredInstallPrompt = null;
+
+  function isStandaloneMode() {
+    return Boolean(
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true
+    );
+  }
+
+  function isIosDevice() {
+    var ua = window.navigator.userAgent || '';
+    return /iPad|iPhone|iPod/.test(ua) || (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
+  }
+
+  function renderInstallSteps() {
+    var stepsEl = document.getElementById('install-modal-steps');
+    var actionBtn = document.getElementById('install-modal-action');
+    if (!stepsEl) return;
+
+    if (deferredInstallPrompt) {
+      if (actionBtn) actionBtn.hidden = false;
+      stepsEl.innerHTML =
+        '<div class="install-step-row">' +
+          '<span class="install-step-icon" aria-hidden="true">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>' +
+          '</span>' +
+          '<span class="install-step-copy">Tap <strong>Install App</strong> below, then open <strong>FS Nordics</strong> from your Home Screen.</span>' +
+        '</div>';
+      return;
+    }
+
+    if (actionBtn) actionBtn.hidden = true;
+
+    if (isIosDevice()) {
+      stepsEl.innerHTML =
+        '<div class="install-step-row">' +
+          '<span class="install-step-icon" aria-hidden="true">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>' +
+          '</span>' +
+          '<span class="install-step-copy">Tap the <strong>Share</strong> button in Safari&apos;s toolbar.</span>' +
+        '</div>' +
+        '<div class="install-step-row">' +
+          '<span class="install-step-icon" aria-hidden="true">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>' +
+          '</span>' +
+          '<span class="install-step-copy">Select <strong>Add to Home Screen</strong>, then launch it from your Home Screen.</span>' +
+        '</div>';
+      return;
+    }
+
+    stepsEl.innerHTML =
+      '<div class="install-step-row">' +
+        '<span class="install-step-icon" aria-hidden="true">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>' +
+        '</span>' +
+        '<span class="install-step-copy">Open your browser menu and choose <strong>Add to Home Screen</strong> (or <strong>Install app</strong>), then launch it from your Home Screen.</span>' +
+      '</div>';
+  }
+
+  function openInstallModal() {
+    var modal = document.getElementById('install-modal');
+    if (!modal || isStandaloneMode()) return;
+    renderInstallSteps();
+    modal.hidden = false;
+    requestAnimationFrame(function () {
+      modal.classList.add('is-open');
+    });
+  }
+
+  function closeInstallModal(persist) {
+    if (persist) {
+      try {
+        localStorage.setItem('fsn_install_prompt_dismissed', '1');
+      } catch (_) {
+        // Ignore storage errors
+      }
+    }
+    var modal = document.getElementById('install-modal');
+    if (!modal || modal.hidden) return;
+    modal.classList.remove('is-open');
+    setTimeout(function () {
+      if (!modal.classList.contains('is-open')) {
+        modal.hidden = true;
+      }
+    }, 180);
+  }
+
   function renderRaceControlNews() {
     var wrap = document.getElementById('race-control-banner');
     if (!wrap) return;
@@ -1280,9 +1367,44 @@
     if (newsModalClose) newsModalClose.addEventListener('click', closeNewsModal);
     if (newsModalBackdrop) newsModalBackdrop.addEventListener('click', closeNewsModal);
 
+    var installModalClose = document.getElementById('install-modal-close');
+    var installModalBackdrop = document.getElementById('install-modal-backdrop');
+    var installModalDismiss = document.getElementById('install-modal-dismiss');
+    var installModalAction = document.getElementById('install-modal-action');
+    if (installModalClose) installModalClose.addEventListener('click', function () { closeInstallModal(true); });
+    if (installModalBackdrop) installModalBackdrop.addEventListener('click', function () { closeInstallModal(true); });
+    if (installModalDismiss) installModalDismiss.addEventListener('click', function () { closeInstallModal(true); });
+    if (installModalAction) {
+      installModalAction.addEventListener('click', function () {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(function () {
+          deferredInstallPrompt = null;
+          closeInstallModal(true);
+        }).catch(function () {
+          closeInstallModal(true);
+        });
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      var modal = document.getElementById('install-modal');
+      if (modal && !modal.hidden) {
+        renderInstallSteps();
+      }
+    });
+
+    window.addEventListener('appinstalled', function () {
+      deferredInstallPrompt = null;
+      closeInstallModal(true);
+    });
+
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       closeNewsModal();
+      closeInstallModal(true);
       if (headerMenu && headerMenu.hasAttribute('open')) {
         headerMenu.removeAttribute('open');
       }
@@ -1540,6 +1662,10 @@
       setTab(initialHash, false);
     } else {
       setTab('home', false);
+    }
+
+    if (!isStandaloneMode() && localStorage.getItem('fsn_install_prompt_dismissed') !== '1') {
+      setTimeout(openInstallModal, 450);
     }
   }
 

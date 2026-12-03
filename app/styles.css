@@ -641,6 +641,91 @@ a {
   gap: 3px;
 }
 
+/* Home Screen Install Onboarding Modal */
+.install-modal-card {
+  gap: 12px;
+}
+
+.install-modal-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.install-modal-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--surface-recessed);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.install-modal-icon img {
+  width: 24px;
+  height: 24px;
+}
+
+.install-modal-lead {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+.install-modal-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.install-step-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface-recessed);
+}
+
+.install-step-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.install-step-copy {
+  font-size: 0.82rem;
+  line-height: 1.38;
+  color: var(--text-primary);
+}
+
+.install-step-copy strong {
+  font-weight: 600;
+}
+
+.install-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.install-modal-actions .btn-primary,
+.install-modal-actions .btn-secondary {
+  width: 100%;
+}
+
 /* Top delight banner card (barely kissing bottom edge of display wordmark) */
 .venue-banner {
   position: relative;

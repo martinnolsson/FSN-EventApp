@@ -1,4 +1,4 @@
-var CACHE_NAME = 'fsn-app-v8';
+var CACHE_NAME = 'fsn-app-v9';
 var CORE_ASSETS = [
   './',
   './index.html',
