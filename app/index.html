@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#101112">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Formula Student Nordics</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-stage">
+    <div class="app-shell" data-tab="home">
+      <header class="app-header">
+        <details class="team-menu" id="header-team-menu">
+          <summary aria-label="Select team">
+            <span class="team-menu-dot" aria-hidden="true"></span>
+            <span id="header-team-code">E27</span>
+          </summary>
+          <div class="team-menu-list" role="menu">
+            <button type="button" class="team-menu-opt is-selected" data-pick-team="lund"><span>Lund FS</span><span class="team-menu-code">E27</span></button>
+            <button type="button" class="team-menu-opt" data-pick-team="chalmers"><span>Chalmers FS</span><span class="team-menu-code">E14</span></button>
+            <button type="button" class="team-menu-opt" data-pick-team="liu"><span>LiU FS</span><span class="team-menu-code">E32</span></button>
+            <button type="button" class="team-menu-opt" data-pick-team="kth"><span>KTH FS</span><span class="team-menu-code">E08</span></button>
+            <button type="button" class="team-menu-opt" data-pick-team="umea"><span>Umeå FS</span><span class="team-menu-code">E41</span></button>
+          </div>
+        </details>
+        <h1 class="home-wordmark" id="header-page-title">FS NORDICS</h1>
+      </header>
+
+      <main class="app-main">
+        <!-- VIEW 1: HOME (Distilled Bento) -->
+        <section class="view is-active" id="view-home" aria-label="Overview">
+          <button type="button" class="card card--interactive venue-banner" data-nav="map" data-jump-map="event">
+            <div class="venue-banner-copy">
+              <h2 class="venue-banner-title">Ljungbyhed Raceway</h2>
+              <p class="venue-banner-sub">19–24 July 2027 · Thulinvägen 23–25</p>
+            </div>
+            <img src="./assets/map.png" alt="" class="asset-icon venue-banner-art" aria-hidden="true">
+          </button>
+
+          <div class="race-control-banner" id="race-control-banner" aria-live="polite"></div>
+
+          <div class="bento-grid">
+            <section class="card bento-mini-card bento-emergency-card" aria-label="Emergency and Event Manager Contact">
+              <a href="tel:112" class="emergency-link emergency-link--sos" aria-label="Call emergency services 112">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>Emergency 112</span>
+              </a>
+              <a href="mailto:info@FSNordics.com" class="emergency-link" aria-label="Email Event Manager at info@FSNordics.com">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>Event Manager</span>
+              </a>
+            </section>
+
+            <button type="button" class="card card--interactive bento-mini-card" data-nav="map" data-jump-map="pit">
+              <div class="bento-mini-top">
+                <span class="icon-well">
+                  <img src="./assets/pit-layout-icon.png" alt="" class="asset-icon" aria-hidden="true">
+                </span>
+              </div>
+              <div>
+                <h2 class="bento-mini-title">Pit Layout</h2>
+                <p class="bento-mini-sub">Team boxes &amp; paddock</p>
+              </div>
+            </button>
+
+            <button type="button" class="bento-blue-card" data-nav="chat">
+              <div class="bento-blue-top">
+                <span class="bento-blue-icon">
+                  <img src="./assets/ai-agent.png" alt="" class="asset-icon" aria-hidden="true">
+                </span>
+                <span class="bento-blue-tag">Live FAQ</span>
+              </div>
+              <div>
+                <h2 class="bento-blue-title">Ask AI</h2>
+                <p class="bento-blue-sub">Swedish &amp; English FAQ</p>
+              </div>
+            </button>
+
+            <button type="button" class="card card--interactive bento-mini-card" data-nav="events">
+              <div class="bento-mini-top">
+                <span class="icon-well">
+                  <img src="./assets/calendar.png" alt="" class="asset-icon" aria-hidden="true">
+                </span>
+              </div>
+              <div>
+                <h2 class="bento-mini-title">Upcoming</h2>
+                <p class="bento-mini-sub" id="home-next-event">Mon 19 Jul · 08:00</p>
+              </div>
+            </button>
+          </div>
+
+          <button type="button" class="card card--interactive scrut-summary-card" data-nav="scrutineering">
+            <div class="scrut-summary-main">
+              <div class="scrut-summary-copy">
+                <h2 class="scrut-summary-figure tabular" id="home-scrut-count">2 / 4 Passed</h2>
+                <p class="scrut-summary-sub" id="home-scrut-team">Scrutineering · E27 Lund FS</p>
+              </div>
+              <span class="scrut-summary-art">
+                <img src="./assets/checkmark.png" alt="" class="asset-icon" aria-hidden="true">
+              </span>
+            </div>
+            <div class="status-strip-labels" aria-hidden="true">
+              <span>Mech</span>
+              <span>Elec</span>
+              <span>Accu</span>
+              <span>DV</span>
+            </div>
+            <div class="status-strip" id="home-status-strip" aria-hidden="true"></div>
+          </button>
+
+          <section class="sponsor-strip" id="sponsor-strip" aria-label="Previous event partners">
+            <div class="sponsor-viewport">
+              <div class="sponsor-track" id="sponsor-track"></div>
+            </div>
+          </section>
+        </section>
+
+        <!-- VIEW 2: EVENT MAP -->
+        <section class="view" id="view-map" aria-label="Event Map">
+          <div class="map-bg-viewport" id="map-viewport">
+            <div class="map-canvas" id="leaflet-map" aria-label="Interactive satellite map of Ljungbyhed Raceway"></div>
+          </div>
+
+          <div class="map-floating-top">
+            <div class="segmented map-mode-segmented" id="map-mode-switch" role="group" aria-label="Select map view">
+              <button type="button" class="seg-btn is-active" data-map-mode="event" aria-pressed="true">Event Map</button>
+              <button type="button" class="seg-btn" data-map-mode="pit" aria-pressed="false">Pit Layout</button>
+            </div>
+            <div class="segmented segmented--tricolor map-cat-segmented" id="map-cat-switch" role="group" aria-label="Filter map categories">
+              <button type="button" class="seg-btn is-active" data-map-cat="all" aria-pressed="true">All</button>
+              <button type="button" class="seg-btn" data-map-cat="track" data-cat-tone="blue" aria-pressed="false">Track</button>
+              <button type="button" class="seg-btn" data-map-cat="teams" data-cat-tone="yellow" aria-pressed="false">Pits &amp; Tech</button>
+              <button type="button" class="seg-btn" data-map-cat="visitors" data-cat-tone="green" aria-pressed="false">Facilities</button>
+            </div>
+          </div>
+
+          <article class="card zone-detail-card map-floating-bottom" id="map-zone-detail"></article>
+        </section>
+
+        <!-- VIEW 3: SCRUTINEERING STATUS -->
+        <section class="view" id="view-scrutineering" aria-label="Scrutineering Status">
+          <div class="scrut-car-stage">
+            <img src="./assets/team-car.png" alt="Team race car" class="scrut-car-img" id="scrut-car-img">
+            <div class="scrut-car-meta">
+              <span class="scrut-car-team" id="scrut-car-team">E27 · Lund Formula Student</span>
+              <span class="meta-pill tabular" id="scrut-summary-meta">2 / 4 Passed</span>
+            </div>
+          </div>
+
+          <div class="sync-row sync-row--inline">
+            <span class="sync-status" id="scrut-sync-label">Local status</span>
+            <button type="button" class="sync-refresh-btn" id="scrut-refresh-btn" aria-label="Refresh scrutineering status">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+              <span>Refresh</span>
+            </button>
+          </div>
+
+          <div class="scrut-list" id="scrut-list"></div>
+        </section>
+
+        <!-- VIEW 4: UPCOMING EVENTS -->
+        <section class="view" id="view-events" aria-label="Upcoming Events">
+          <div class="events-controls">
+            <div class="segmented weekday-filters" id="weekday-filters" role="group" aria-label="Filter by weekday">
+              <button type="button" class="seg-btn is-active" data-event-day="all" aria-pressed="true">All</button>
+              <button type="button" class="seg-btn" data-event-day="Mon" aria-pressed="false">Mon</button>
+              <button type="button" class="seg-btn" data-event-day="Tue" aria-pressed="false">Tue</button>
+              <button type="button" class="seg-btn" data-event-day="Wed" aria-pressed="false">Wed</button>
+              <button type="button" class="seg-btn" data-event-day="Thu" aria-pressed="false">Thu</button>
+              <button type="button" class="seg-btn" data-event-day="Fri" aria-pressed="false">Fri</button>
+              <button type="button" class="seg-btn" data-event-day="Sat" aria-pressed="false">Sat</button>
+            </div>
+
+            <div class="event-filter-row">
+              <div class="segmented segmented--tricolor event-type-segmented" id="event-filters" role="group" aria-label="Filter upcoming events">
+                <button type="button" class="seg-btn is-active" data-event-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="seg-btn" data-event-filter="dynamic" data-cat-tone="blue" aria-pressed="false">Dynamic</button>
+                <button type="button" class="seg-btn" data-event-filter="static" data-cat-tone="yellow" aria-pressed="false">Static</button>
+                <button type="button" class="seg-btn" data-event-filter="general" data-cat-tone="green" aria-pressed="false">Info</button>
+              </div>
+              <button type="button" class="pill-action event-team-pill" id="event-my-team-btn" aria-pressed="false">My E27</button>
+            </div>
+          </div>
+
+          <div class="sync-row sync-row--inline">
+            <span class="sync-status" id="events-sync-label">Local schedule</span>
+            <button type="button" class="sync-refresh-btn" id="events-refresh-btn" aria-label="Refresh events schedule">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+              <span>Refresh</span>
+            </button>
+          </div>
+
+          <div class="events-list" id="events-list"></div>
+        </section>
+
+        <!-- VIEW 5: AI CHAT -->
+        <section class="view" id="view-chat" aria-label="AI Assistant">
+          <div class="chat-shell">
+            <div class="card chat-topbar">
+              <div class="chat-status">
+                <span class="chat-avatar">
+                  <img src="./assets/ai-agent.png" alt="" class="asset-icon" aria-hidden="true">
+                </span>
+                <div class="chat-status-copy">
+                  <h1 class="chat-status-title">FS Nordics AI</h1>
+                  <span class="chat-status-sub"><span class="live-dot" aria-hidden="true"></span>Live FAQ · Staff escalation</span>
+                </div>
+              </div>
+              <button type="button" class="pill-action" id="chat-settings-toggle" aria-expanded="false">Profile</button>
+            </div>
+
+            <div class="card chat-settings-panel" id="chat-settings-panel">
+              <div class="input-group">
+                <label class="field-label" for="user-name-input">Your Name</label>
+                <input type="text" class="input-field" id="user-name-input" placeholder="e.g. Alex · Lund FS" required>
+              </div>
+              <div class="input-group">
+                <label class="field-label" for="user-contact-input">Email or Phone</label>
+                <input type="text" class="input-field" id="user-contact-input" placeholder="e.g. alex@team.se or +46..." required>
+              </div>
+              <p class="chat-settings-error" id="chat-settings-error" role="alert"></p>
+              <div style="display: flex; gap: 8px; justify-content: flex-end;">
+                <button type="button" class="btn-secondary" id="clear-chat-btn">Clear</button>
+                <button type="button" class="btn-primary" id="save-chat-settings-btn">Save</button>
+              </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+
+            <form class="chat-composer" id="chat-form">
+              <label for="chat-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Ask a question</label>
+              <input type="text" class="chat-input" id="chat-input" placeholder="Ask about dates, track, rules..." autocomplete="off" required>
+              <button type="submit" class="chat-send-btn" id="chat-send-btn" aria-label="Send message">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <!-- Floating Liquid-Glass Pill + AI Chat Button -->
+      <nav class="bottom-nav" id="bottom-nav" aria-label="Main navigation">
+        <div class="nav-pill-group">
+          <button type="button" class="nav-item is-active" data-nav="home" aria-current="page" aria-label="Home">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+          </button>
+          <button type="button" class="nav-item" data-nav="map" aria-label="Event Map">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+              <line x1="9" y1="3" x2="9" y2="18" />
+              <line x1="15" y1="6" x2="15" y2="21" />
+            </svg>
+          </button>
+          <button type="button" class="nav-item" data-nav="scrutineering" aria-label="Scrutineering">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+          </button>
+          <button type="button" class="nav-item" data-nav="events" aria-label="Events">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+          </button>
+        </div>
+
+        <button type="button" class="nav-item nav-ai-fab" data-nav="chat" aria-label="AI Chat">
+          <span class="ai-orb" aria-hidden="true"></span>
+          <svg class="nav-ai-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+        </button>
+      </nav>
+
+      <div class="news-modal" id="news-modal" role="dialog" aria-modal="true" aria-labelledby="news-modal-title" hidden>
+        <div class="news-modal-backdrop" id="news-modal-backdrop"></div>
+        <div class="card news-modal-card">
+          <div class="news-modal-head">
+            <h2 class="news-modal-title" id="news-modal-title">Event Control News</h2>
+            <button type="button" class="zone-detail-close" id="news-modal-close" aria-label="Close news">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="news-modal-body" id="news-modal-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
