@@ -3,12 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#101112">
+  <meta name="theme-color" content="#0E1A2B">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta property="og:title" content="Formula Student Nordics">
+  <meta property="og:description" content="Event map, scrutineering status, upcoming schedule, and live AI event assistant for Formula Student Nordics at Ljungbyhed Raceway.">
+  <meta property="og:image" content="./assets/logo-color.svg">
   <title>Formula Student Nordics</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -16,20 +20,28 @@
   <div class="app-stage">
     <div class="app-shell" data-tab="home">
       <header class="app-header">
-        <details class="team-menu" id="header-team-menu">
-          <summary aria-label="Select team">
-            <span class="team-menu-dot" aria-hidden="true"></span>
-            <span id="header-team-code">E27</span>
-          </summary>
-          <div class="team-menu-list" role="menu">
-            <button type="button" class="team-menu-opt is-selected" data-pick-team="lund"><span>Lund FS</span><span class="team-menu-code">E27</span></button>
-            <button type="button" class="team-menu-opt" data-pick-team="chalmers"><span>Chalmers FS</span><span class="team-menu-code">E14</span></button>
-            <button type="button" class="team-menu-opt" data-pick-team="liu"><span>LiU FS</span><span class="team-menu-code">E32</span></button>
-            <button type="button" class="team-menu-opt" data-pick-team="kth"><span>KTH FS</span><span class="team-menu-code">E08</span></button>
-            <button type="button" class="team-menu-opt" data-pick-team="umea"><span>Umeå FS</span><span class="team-menu-code">E41</span></button>
-          </div>
-        </details>
-        <h1 class="home-wordmark" id="header-page-title">FS NORDICS</h1>
+        <div class="header-controls">
+          <details class="team-menu" id="header-team-menu">
+            <summary aria-label="Select team">
+              <span class="team-menu-dot" aria-hidden="true"></span>
+              <span id="header-team-code">E27</span>
+            </summary>
+            <div class="team-menu-list" role="menu">
+              <button type="button" class="team-menu-opt is-selected" data-pick-team="lund"><span>Lund FS</span><span class="team-menu-code">E27</span></button>
+              <button type="button" class="team-menu-opt" data-pick-team="chalmers"><span>Chalmers FS</span><span class="team-menu-code">E14</span></button>
+              <button type="button" class="team-menu-opt" data-pick-team="liu"><span>LiU FS</span><span class="team-menu-code">E32</span></button>
+              <button type="button" class="team-menu-opt" data-pick-team="kth"><span>KTH FS</span><span class="team-menu-code">E08</span></button>
+              <button type="button" class="team-menu-opt" data-pick-team="umea"><span>Umeå FS</span><span class="team-menu-code">E41</span></button>
+            </div>
+          </details>
+          <button type="button" class="header-info-btn" id="info-modal-btn" aria-label="Event info and links" aria-haspopup="dialog">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </button>
+        </div>
+        <div class="header-brand">
+          <img src="./assets/logo-white.svg" alt="" class="header-brand-mark" aria-hidden="true">
+          <h1 class="home-wordmark" id="header-page-title">FS NORDICS</h1>
+        </div>
       </header>
 
       <main class="app-main">
@@ -306,7 +318,7 @@
           <div class="news-modal-head">
             <div class="install-modal-brand">
               <span class="install-modal-icon">
-                <img src="./icon.svg" alt="" class="asset-icon" aria-hidden="true">
+                <img src="./assets/logo-white.svg" alt="" class="asset-icon" aria-hidden="true">
               </span>
               <h2 class="news-modal-title" id="install-modal-title">Add to Home Screen</h2>
             </div>
@@ -320,6 +332,24 @@
             <button type="button" class="btn-primary install-modal-primary" id="install-modal-action" hidden>Install App</button>
             <button type="button" class="btn-secondary install-modal-dismiss" id="install-modal-dismiss">Continue in browser</button>
           </div>
+        </div>
+      </div>
+
+      <div class="news-modal info-modal" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" hidden>
+        <div class="news-modal-backdrop" id="info-modal-backdrop"></div>
+        <div class="card news-modal-card info-modal-card">
+          <div class="news-modal-head">
+            <div class="install-modal-brand">
+              <span class="install-modal-icon">
+                <img src="./assets/logo-white.svg" alt="" class="asset-icon" aria-hidden="true">
+              </span>
+              <h2 class="news-modal-title" id="info-modal-title">Formula Student Nordics</h2>
+            </div>
+            <button type="button" class="zone-detail-close" id="info-modal-close" aria-label="Close event info">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="news-modal-body info-modal-body" id="info-modal-body"></div>
         </div>
       </div>
     </div>

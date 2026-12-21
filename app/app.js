@@ -235,7 +235,7 @@
 
   var state = {
     activeTab: 'home',
-    selectedTeamId: localStorage.getItem('fsn_team_id') || data.SCRUTINEERING_TEAMS[0].id,
+    selectedTeamId: localStorage.getItem('fsn_team_id') || (data.SCRUTINEERING_TEAMS[0] && data.SCRUTINEERING_TEAMS[0].id) || 'lund',
     mapMode: 'event',
     mapCategory: 'all',
     mapZoomed: false,
@@ -460,6 +460,74 @@
       }
     }
     var modal = document.getElementById('install-modal');
+    if (!modal || modal.hidden) return;
+    modal.classList.remove('is-open');
+    setTimeout(function () {
+      if (!modal.classList.contains('is-open')) {
+        modal.hidden = true;
+      }
+    }, 180);
+  }
+
+  function openInfoModal() {
+    var modal = document.getElementById('info-modal');
+    var body = document.getElementById('info-modal-body');
+    if (!modal || !body) return;
+    var meta = data.EVENT_META || {};
+    var links = [];
+    if (meta.websiteUrl) {
+      links.push({ label: 'Website Home', sub: meta.websiteUrl, url: meta.websiteUrl });
+    }
+    links.push(
+      { label: 'Full Schedule', sub: 'Competition & visitor timetable', nav: 'events' },
+      { label: 'Registered Teams', sub: 'Team status & pit assignments', nav: 'scrutineering' },
+      { label: meta.rulesLabel || 'FSG Rules 2027 v1.1', sub: 'Official rules PDF', url: meta.rulesUrl || 'https://www.formulastudent.de/fileadmin/user_upload/all/2027/rules/FS_Rules_2027_v1.1.pdf' },
+      { label: 'Venue Directions', sub: meta.venue || 'Ljungbyhed Raceway', url: meta.mapsUrl || 'https://www.google.com/maps/search/?api=1&query=Thulinv%C3%A4gen+23-25,+264+51+Ljungbyhed,+Sweden' },
+      { label: 'Contact Organizers', sub: meta.email || 'info@FSNordics.com', url: 'mailto:' + (meta.email || 'info@FSNordics.com'), sameTab: true }
+    );
+
+    var linksHtml = links.map(function (item) {
+      if (item.nav) {
+        return (
+          '<button type="button" class="info-link-row" data-info-nav="' + escapeHtml(item.nav) + '">' +
+            '<span>' + escapeHtml(item.label) + '<span class="info-link-sub">' + escapeHtml(item.sub) + '</span></span>' +
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>' +
+          '</button>'
+        );
+      }
+      var targetAttrs = item.sameTab ? '' : ' target="_blank" rel="noopener noreferrer"';
+      return (
+        '<a class="info-link-row" href="' + escapeHtml(item.url) + '"' + targetAttrs + '>' +
+          '<span>' + escapeHtml(item.label) + '<span class="info-link-sub">' + escapeHtml(item.sub) + '</span></span>' +
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>' +
+        '</a>'
+      );
+    }).join('');
+
+    body.innerHTML =
+      '<div class="info-modal-meta">' +
+        '<div><strong>Dates:</strong> <span class="tabular">' + escapeHtml(meta.dates || '19–24 July 2027') + '</span></div>' +
+        '<div><strong>Venue:</strong> ' + escapeHtml((meta.venue || 'Ljungbyhed Raceway') + ' · ' + (meta.address || 'Thulinvägen 23–25, 264 51 Ljungbyhed, Sweden')) + '</div>' +
+        '<div><strong>Organizers:</strong> ' + escapeHtml(meta.organizers || 'Lund Formula Student (LFS), Ljungbyhed Motorbana, and MOM Events & Förarcoaching AB') + '</div>' +
+      '</div>' +
+      '<div class="info-modal-links">' + linksHtml + '</div>';
+
+    body.querySelectorAll('[data-info-nav]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetTab = btn.getAttribute('data-info-nav');
+        closeInfoModal();
+        if (targetTab) setTab(targetTab);
+      });
+    });
+
+    modal.hidden = false;
+    requestAnimationFrame(function () {
+      modal.classList.add('is-open');
+    });
+  }
+
+  function closeInfoModal() {
+    var modal = document.getElementById('info-modal');
     if (!modal || modal.hidden) return;
     modal.classList.remove('is-open');
     setTimeout(function () {
@@ -1374,6 +1442,13 @@
     if (installModalClose) installModalClose.addEventListener('click', function () { closeInstallModal(true); });
     if (installModalBackdrop) installModalBackdrop.addEventListener('click', function () { closeInstallModal(true); });
     if (installModalDismiss) installModalDismiss.addEventListener('click', function () { closeInstallModal(true); });
+
+    var infoModalBtn = document.getElementById('info-modal-btn');
+    var infoModalClose = document.getElementById('info-modal-close');
+    var infoModalBackdrop = document.getElementById('info-modal-backdrop');
+    if (infoModalBtn) infoModalBtn.addEventListener('click', openInfoModal);
+    if (infoModalClose) infoModalClose.addEventListener('click', closeInfoModal);
+    if (infoModalBackdrop) infoModalBackdrop.addEventListener('click', closeInfoModal);
     if (installModalAction) {
       installModalAction.addEventListener('click', function () {
         if (!deferredInstallPrompt) return;
@@ -1405,6 +1480,7 @@
       if (e.key !== 'Escape') return;
       closeNewsModal();
       closeInstallModal(true);
+      closeInfoModal();
       if (headerMenu && headerMenu.hasAttribute('open')) {
         headerMenu.removeAttribute('open');
       }
@@ -1669,5 +1745,28 @@
     }
   }
 
-  init();
+  function hydrateFromData(loadedData) {
+    data = loadedData || window.FSN_DATA;
+    if (data.MAP_VIEWS && (data.MAP_VIEWS.event || data.MAP_VIEWS.pit)) {
+      MAP_VIEWS = data.MAP_VIEWS;
+    }
+    if (Array.isArray(data.MAP_PINS) && data.MAP_PINS.length) {
+      MAP_PINS = data.MAP_PINS;
+    }
+    if (Array.isArray(data.PIT_TEAM_PINS) && data.PIT_TEAM_PINS.length) {
+      PIT_TEAM_PINS = data.PIT_TEAM_PINS;
+    }
+    state.teams = loadScrutTeams();
+    if (!localStorage.getItem('fsn_team_id') && state.teams.length) {
+      state.selectedTeamId = state.teams[0].id;
+    }
+    state.events = loadCachedEvents();
+    state.news = loadCachedNews();
+    state.webhookUrl = data.getDefaultWebhookUrl();
+  }
+
+  (window.FSN_DATA_READY || Promise.resolve(window.FSN_DATA)).then(function (loadedData) {
+    hydrateFromData(loadedData);
+    init();
+  });
 })();

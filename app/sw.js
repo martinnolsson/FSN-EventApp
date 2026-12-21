@@ -1,12 +1,15 @@
-var CACHE_NAME = 'fsn-app-v9';
+var CACHE_NAME = 'fsn-app-v11';
 var CORE_ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './data.js',
+  './event-data.json',
   './manifest.json',
   './icon.svg',
+  './assets/logo-white.svg',
+  './assets/logo-color.svg',
   './assets/ai-agent.png',
   './assets/battery.png',
   './assets/calendar.png',

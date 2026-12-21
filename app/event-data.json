@@ -1,0 +1,380 @@
+{
+  "config": {
+    "webhookUrl": "http://192.168.1.107:5678/webhook/event-chat",
+    "scrutineeringSheetId": "1AHHUqNEOV8_kL8cNPJTz-0lw3tjVNXr8FFpxL0MFQ3A",
+    "eventsSheetId": "1GPebazApy7105V4uyqFkarah3p-jGWQjEsQJEWIohkU"
+  },
+  "eventMeta": {
+    "name": "Formula Student Nordics",
+    "shortName": "FS Nordics",
+    "dates": "19–24 July 2027",
+    "venue": "Ljungbyhed Raceway",
+    "address": "Thulinvägen 23–25, 264 51 Ljungbyhed, Sweden",
+    "organizers": "Lund Formula Student (LFS), Ljungbyhed Motorbana, and MOM Events & Förarcoaching AB",
+    "email": "info@FSNordics.com",
+    "rulesLabel": "FSG Rules 2027 v1.1",
+    "rulesUrl": "https://www.formulastudent.de/fileadmin/user_upload/all/2027/rules/FS_Rules_2027_v1.1.pdf",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Thulinv%C3%A4gen+23-25,+264+51+Ljungbyhed,+Sweden",
+    "websiteUrl": ""
+  },
+  "mapViews": {
+    "event": {
+      "badge": "Venue",
+      "center": [56.0837, 13.2286],
+      "zoom": 15,
+      "title": "Venue Overview",
+      "area": "Thulinvägen 23–25",
+      "description": "Parking, Entrance, Hangar, Formula Student Pits, Partners, Team Camping, and Viewing Area."
+    },
+    "pit": {
+      "badge": "Paddock",
+      "center": [56.083963, 13.229369],
+      "zoom": 17,
+      "title": "Paddock & Pit Boxes",
+      "area": "Pits & Charging",
+      "description": "Team pit boxes, Info & First Aid desk, Storage bays, Track In/Out gates, Camping, and Accu Charging."
+    }
+  },
+  "mapPins": [
+    {
+      "zoneId": "paddock",
+      "coords": [56.083963, 13.229369],
+      "label": "Pits & Paddock",
+      "area": "Pits & Paddock",
+      "cat": "teams",
+      "description": "Location of team pits."
+    },
+    {
+      "zoneId": "scrutineering",
+      "coords": [56.083658, 13.231198],
+      "label": "Scrutineering",
+      "area": "Event Hangar One",
+      "cat": "teams",
+      "description": "Mechanical, Electrical, Accumulator, Tilt, Rain, Noise, and Brake inspection bays."
+    },
+    {
+      "zoneId": "charging",
+      "coords": [56.083059, 13.230994],
+      "label": "EV Charging",
+      "area": "Charging Tent",
+      "cat": "teams",
+      "description": "Dedicated high-voltage accumulator charging stations and controlled fuel storage."
+    },
+    {
+      "zoneId": "dynamic",
+      "coords": [56.083616, 13.226869],
+      "label": "Main Dynamic Area",
+      "area": "Airfield Dynamic Area",
+      "cat": "track",
+      "description": "Autocross and Endurance course along the former airfield runway."
+    },
+    {
+      "zoneId": "skidpad",
+      "coords": [56.084032, 13.229648],
+      "label": "Skidpad",
+      "area": "Drift Pad",
+      "cat": "track",
+      "description": "Dedicated figure-8 Skidpad zone on the drift pad."
+    },
+    {
+      "zoneId": "acceleration",
+      "coords": [56.084083, 13.224913],
+      "label": "Acceleration",
+      "area": "Main Runway",
+      "cat": "track",
+      "description": "Dedicated straight-line Acceleration zone along the runway."
+    },
+    {
+      "zoneId": "parking",
+      "coords": [56.085105, 13.229067],
+      "label": "Visitor Parking",
+      "area": "Parking",
+      "cat": "visitors",
+      "description": "Free paved parking adjacent to the airfield apron. Follow marshal signs from Thulinvägen."
+    },
+    {
+      "zoneId": "camping",
+      "coords": [56.084644, 13.227687],
+      "label": "Team Camping",
+      "area": "Camping",
+      "cat": "visitors",
+      "description": "Overnight camping zone for participating teams and alumni volunteers."
+    },
+    {
+      "zoneId": "eventcontrol",
+      "coords": [56.083376, 13.231447],
+      "label": "Event Control & Emergency Response",
+      "area": "Event Control",
+      "cat": "visitors",
+      "description": "Track safety coordination, first aid station, and event management desk."
+    }
+  ],
+  "pitTeamPins": [
+    {
+      "teamId": "lund",
+      "coords": [56.08414, 13.22897],
+      "label": "E27 · Lund FS",
+      "area": "Pit Box 1 · Central Apron",
+      "cat": "pit",
+      "description": "Lund Formula Student paddock bay (Confirmed 2027)."
+    },
+    {
+      "teamId": "chalmers",
+      "coords": [56.08405, 13.22917],
+      "label": "E14 · Chalmers FS",
+      "area": "Pit Box 2 · Central Apron",
+      "cat": "pit",
+      "description": "Chalmers Formula Student paddock bay (Demo team)."
+    },
+    {
+      "teamId": "liu",
+      "coords": [56.08396, 13.22937],
+      "label": "E32 · LiU FS",
+      "area": "Pit Box 3 · Central Apron",
+      "cat": "pit",
+      "description": "LiU Formula Student paddock bay (Demo team)."
+    },
+    {
+      "teamId": "kth",
+      "coords": [56.08387, 13.22957],
+      "label": "E08 · KTH FS",
+      "area": "Pit Box 4 · Central Apron",
+      "cat": "pit",
+      "description": "KTH Formula Student paddock bay (Demo team)."
+    },
+    {
+      "teamId": "umea",
+      "coords": [56.08378, 13.22977],
+      "label": "E41 · Umeå FS",
+      "area": "Pit Box 5 · Central Apron",
+      "cat": "pit",
+      "description": "Umeå Formula Student paddock bay (Demo team)."
+    }
+  ],
+  "scrutineeringStations": [
+    { "id": "mechanical", "label": "Mechanical", "code": "MECH", "bay": "Bay 1–2" },
+    { "id": "electrical", "label": "Electrical", "code": "ELEC", "bay": "Bay 3" },
+    { "id": "accumulator", "label": "Accumulator", "code": "ACCU", "bay": "Hangar E" },
+    { "id": "driverless", "label": "Driverless", "code": "DV", "bay": "Bay 4" }
+  ],
+  "scrutineeringTeams": [
+    {
+      "id": "lund",
+      "name": "Lund Formula Student",
+      "carNumber": "E27",
+      "tag": "Confirmed 2027",
+      "carImage": "./assets/team-car.png",
+      "teamLogo": "./assets/lund-logo.png",
+      "carFilter": "none",
+      "stations": {
+        "mechanical": { "status": "passed", "updatedAt": "10:42", "note": "Chassis & safety harness approved" },
+        "electrical": { "status": "in_progress", "updatedAt": "11:15", "note": "IMD & BSPD bench check underway" },
+        "accumulator": { "status": "passed", "updatedAt": "09:50", "note": "Container sealed, HV checks cleared" },
+        "driverless": { "status": "queued", "updatedAt": "11:25", "note": "Slot #2 — Autonomous EBS test next" }
+      }
+    },
+    {
+      "id": "chalmers",
+      "name": "Chalmers Formula Student",
+      "carNumber": "E14",
+      "tag": "Demo team",
+      "carImage": "./assets/team-car.png",
+      "carFilter": "brightness(1.1) contrast(1.06)",
+      "stations": {
+        "mechanical": { "status": "passed", "updatedAt": "10:10", "note": "Ready for tilt & rain test" },
+        "electrical": { "status": "passed", "updatedAt": "11:05", "note": "Insulation & shutdown verified" },
+        "accumulator": { "status": "in_progress", "updatedAt": "11:28", "note": "Cell temp telemetry verification" },
+        "driverless": { "status": "passed", "updatedAt": "10:48", "note": "ASB & mission switch cleared" }
+      }
+    },
+    {
+      "id": "liu",
+      "name": "LiU Formula Student",
+      "carNumber": "E32",
+      "tag": "Demo team",
+      "carImage": "./assets/team-car.png",
+      "carFilter": "contrast(1.12) saturate(1.2)",
+      "stations": {
+        "mechanical": { "status": "in_progress", "updatedAt": "11:20", "note": "A-arm hardware inspection" },
+        "electrical": { "status": "queued", "updatedAt": "11:00", "note": "Queue position #3 in Bay 3" },
+        "accumulator": { "status": "passed", "updatedAt": "09:35", "note": "HV container approved" },
+        "driverless": { "status": "not_started", "updatedAt": "—", "note": "Competing in EV class only" }
+      }
+    },
+    {
+      "id": "kth",
+      "name": "KTH Formula Student",
+      "carNumber": "E08",
+      "tag": "Demo team",
+      "carImage": "./assets/team-car.png",
+      "carFilter": "brightness(0.95) contrast(1.1)",
+      "stations": {
+        "mechanical": { "status": "passed", "updatedAt": "09:55", "note": "Passed mechanical & egress" },
+        "electrical": { "status": "passed", "updatedAt": "10:30", "note": "LV/HV isolation passed" },
+        "accumulator": { "status": "queued", "updatedAt": "11:12", "note": "Waiting at Hangar E scale" },
+        "driverless": { "status": "not_started", "updatedAt": "—", "note": "Slot scheduled afternoon" }
+      }
+    },
+    {
+      "id": "umea",
+      "name": "Umeå Formula Student",
+      "carNumber": "E41",
+      "tag": "Demo team",
+      "carImage": "./assets/team-car.png",
+      "carFilter": "brightness(1.06) saturate(0.85)",
+      "stations": {
+        "mechanical": { "status": "queued", "updatedAt": "11:18", "note": "Next in line at Bay 1" },
+        "electrical": { "status": "not_started", "updatedAt": "—", "note": "Pending mechanical sign-off" },
+        "accumulator": { "status": "in_progress", "updatedAt": "11:02", "note": "Precharge resistor check" },
+        "driverless": { "status": "not_started", "updatedAt": "—", "note": "Not entered in DV class" }
+      }
+    }
+  ],
+  "upcomingEvents": [
+    {
+      "id": "ev-1",
+      "title": "Team Arrival & Paddock Opening",
+      "category": "general",
+      "day": "Mon 19 Jul",
+      "time": "08:00-18:00",
+      "slotType": "open_window",
+      "teams": ["all"],
+      "zoneId": "paddock",
+      "location": "Main Paddock",
+      "summary": "Pit allocation, driver registration, and initial garage setup."
+    },
+    {
+      "id": "ev-2",
+      "title": "Mechanical Scrutineering",
+      "category": "static",
+      "day": "Tue 20 Jul",
+      "time": "09:00-17:00",
+      "slotType": "open_window",
+      "teams": ["all"],
+      "zoneId": "scrutineering",
+      "location": "Scrutineering Bay 1–2",
+      "summary": "Open inspection window for all teams."
+    },
+    {
+      "id": "ev-2a",
+      "title": "Mechanical Scrutineering (Lund FS)",
+      "category": "static",
+      "day": "Tue 20 Jul",
+      "time": "11:00",
+      "slotType": "team_slot",
+      "teams": ["E27"],
+      "zoneId": "scrutineering",
+      "location": "Scrutineering Bay 1–2",
+      "summary": "Assigned team slot."
+    },
+    {
+      "id": "ev-2b",
+      "title": "Mechanical Scrutineering (Chalmers FS)",
+      "category": "static",
+      "day": "Tue 20 Jul",
+      "time": "13:30",
+      "slotType": "team_slot",
+      "teams": ["E14"],
+      "zoneId": "scrutineering",
+      "location": "Scrutineering Bay 1–2",
+      "summary": "Assigned team slot."
+    },
+    {
+      "id": "ev-3",
+      "title": "Engineering Design & BPP",
+      "category": "static",
+      "day": "Wed 21 Jul",
+      "time": "09:00-16:30",
+      "slotType": "open_window",
+      "teams": ["all"],
+      "zoneId": "static",
+      "location": "Static Event Tents",
+      "summary": "Open judging window."
+    },
+    {
+      "id": "ev-3a",
+      "title": "Engineering Design (Lund FS)",
+      "category": "static",
+      "day": "Wed 21 Jul",
+      "time": "10:30",
+      "slotType": "team_slot",
+      "teams": ["E27"],
+      "zoneId": "static",
+      "location": "Static Event Tents",
+      "summary": "Assigned design defense slot."
+    },
+    {
+      "id": "ev-3b",
+      "title": "Cost & Manufacturing (LiU FS)",
+      "category": "static",
+      "day": "Wed 21 Jul",
+      "time": "14:00",
+      "slotType": "team_slot",
+      "teams": ["E32"],
+      "zoneId": "static",
+      "location": "Static Event Tents",
+      "summary": "Assigned cost audit slot."
+    },
+    {
+      "id": "ev-4",
+      "title": "Skidpad & Acceleration",
+      "category": "dynamic",
+      "day": "Thu 22 Jul",
+      "time": "09:00-17:00",
+      "slotType": "open_window",
+      "teams": ["all"],
+      "zoneId": "dynamic",
+      "location": "Dynamic Track Area",
+      "summary": "Open dynamic track window."
+    },
+    {
+      "id": "ev-5",
+      "title": "Autocross Qualifying",
+      "category": "dynamic",
+      "day": "Fri 23 Jul",
+      "time": "09:30-16:00",
+      "slotType": "open_window",
+      "teams": ["all"],
+      "zoneId": "dynamic",
+      "location": "Dynamic Track Area",
+      "summary": "Timed qualifying runs."
+    },
+    {
+      "id": "ev-6",
+      "title": "Endurance & Public Spectator Day",
+      "category": "dynamic",
+      "day": "Sat 24 Jul",
+      "time": "11:00-17:00",
+      "slotType": "open_window",
+      "teams": ["all"],
+      "zoneId": "dynamic",
+      "location": "Dynamic Track Area",
+      "summary": "22 km Endurance finale & Awards."
+    }
+  ],
+  "eventControlNews": [
+    {
+      "id": "news-1",
+      "severity": "info",
+      "time": "Event Control",
+      "title": "FS Nordics 2027 · 19–24 July at Ljungbyhed Raceway.",
+      "body": "Check Scrutineering and Events for live paddock updates."
+    },
+    {
+      "id": "news-2",
+      "severity": "info",
+      "time": "Earlier",
+      "title": "Live FAQ & Info Center escalation are active.",
+      "body": "Ask questions in Swedish or English via AI Chat."
+    }
+  ],
+  "sponsors": [
+    { "name": "Koenigsegg", "logo": "./assets/sponsor-koenigsegg.png" },
+    { "name": "Volvo", "logo": "./assets/sponsor-volvo.png" },
+    { "name": "BorgWarner", "logo": "./assets/sponsor-borgwarner.png" },
+    { "name": "Bosch", "logo": "./assets/sponsor-bosch.png", "invert": true },
+    { "name": "Elonroad", "logo": "./assets/sponsor-elonroad.png" },
+    { "name": "RS", "logo": "./assets/sponsor-rs.png" },
+    { "name": "Ljungbyheds Motorbana", "logo": "./assets/sponsor-ljungbyheds-motorbana.png" }
+  ]
+}

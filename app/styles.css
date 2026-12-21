@@ -1,8 +1,9 @@
 :root {
   color-scheme: dark;
-  --bg-ambient: #121314;
+  --bg-ambient: #0E1A2B;
   --bg-shell: #1A1A1A;
   --surface-recessed: #121314;
+  --nordic-blue: #0E1A2B;
   --surface-card: #222526;
   --surface-card-hover: #2C3033;
   --surface-elevated: #353A3E;
@@ -139,6 +140,47 @@ a {
   justify-content: space-between;
   gap: 12px;
   padding: 18px 20px 12px;
+  background: linear-gradient(180deg, rgba(14, 26, 43, 0.48) 0%, transparent 100%);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.header-info-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-recessed);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.header-info-btn:hover {
+  background: var(--surface-card);
+  color: var(--text-primary);
+}
+
+.header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.header-brand-mark {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+  opacity: 0.92;
 }
 
 .app-shell[data-tab="home"] .app-header,
@@ -657,7 +699,7 @@ a {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: var(--surface-recessed);
+  background: var(--nordic-blue);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -724,6 +766,63 @@ a {
 .install-modal-actions .btn-primary,
 .install-modal-actions .btn-secondary {
   width: 100%;
+}
+
+/* Event Info & Links Modal */
+.info-modal-card {
+  gap: 12px;
+}
+
+.info-modal-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-recessed);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.info-modal-meta strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.info-modal-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.info-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.info-link-row:hover {
+  background: var(--surface-card-hover);
+  transform: translateY(-1px);
+}
+
+.info-link-sub {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: var(--text-muted);
 }
 
 /* Top delight banner card (barely kissing bottom edge of display wordmark) */
