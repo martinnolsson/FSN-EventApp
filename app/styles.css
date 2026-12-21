@@ -1,20 +1,36 @@
+@font-face {
+  font-family: 'Reyk';
+  src: url('./assets/fonts/Reyk.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Reyk';
+  src: url('./assets/fonts/Reyk-Italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
-  --bg-ambient: #0E1A2B;
-  --bg-shell: #1A1A1A;
-  --surface-recessed: #121314;
+  --bg-ambient: #08101C;
+  --bg-shell: #0E1A2B;
+  --surface-recessed: #09121F;
   --nordic-blue: #0E1A2B;
-  --surface-card: #222526;
-  --surface-card-hover: #2C3033;
-  --surface-elevated: #353A3E;
-  --surface-nav: #222526;
+  --surface-card: #16243A;
+  --surface-card-hover: #1E314D;
+  --surface-elevated: #243A59;
+  --surface-nav: #16243A;
 
-  /* Monochrome Platinum / Graphite brand surfaces */
-  --blue-main: #E0E0E0;
-  --blue-deep: #BFBFBF;
-  --blue-soft: rgba(224, 224, 224, 0.14);
-  --blue-card-gradient: linear-gradient(155deg, #353A3E 0%, #222526 100%);
-  --blue-btn-gradient: linear-gradient(135deg, #E0E0E0 0%, #BFBFBF 100%);
+  /* Nordic Editorial Navy & Pure Canvas primary surfaces */
+  --blue-main: #FFFFFF;
+  --blue-deep: #D8E0EA;
+  --blue-soft: rgba(255, 255, 255, 0.12);
+  --blue-card-gradient: linear-gradient(155deg, #243A59 0%, #16243A 100%);
+  --blue-btn-gradient: linear-gradient(135deg, #FFFFFF 0%, #E8EDF3 100%);
 
   /* Strictly 4 status colors: Green, Blue, Yellow, Red */
   --status-passed: #34D399;
@@ -26,17 +42,17 @@
   --status-not-started: #F87171;
   --status-not-started-bg: rgba(248, 113, 113, 0.14);
 
-  --text-primary: #E0E0E0;
-  --text-secondary: #BFBFBF;
-  --text-muted: #A6A8AA;
-  --text-on-blue: #1A1A1A;
+  --text-primary: #FFFFFF;
+  --text-secondary: #D8E0EA;
+  --text-muted: #9FB0C4;
+  --text-on-blue: #0E1A2B;
 
-  --shadow-shell: 0 28px 70px rgba(0, 0, 0, 0.65);
-  --shadow-float: 0 10px 24px rgba(0, 0, 0, 0.45);
+  --shadow-shell: 0 28px 70px rgba(4, 9, 18, 0.72);
+  --shadow-float: 0 10px 24px rgba(4, 9, 18, 0.5);
   --radius-card: 22px;
   --radius-pill: 999px;
 
-  --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+  --font-ui: 'Reyk', Inter, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
   --nav-height: 76px;
 }
 
@@ -107,6 +123,7 @@ a {
 
 .tabular {
   font-variant-numeric: tabular-nums;
+  font-feature-settings: 'zero', 'tnum';
 }
 
 /* Single dark solid app shell — zero borders */
@@ -585,7 +602,7 @@ a {
 .news-modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(12, 13, 14, 0.72);
+  background: rgba(8, 16, 28, 0.76);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -1430,7 +1447,7 @@ a {
 }
 
 .map-pin--pit {
-  background: rgba(34, 37, 38, 0.92);
+  background: rgba(22, 36, 58, 0.92);
   color: var(--text-primary);
 }
 
@@ -1458,13 +1475,13 @@ a {
 }
 
 .map-mode-segmented {
-  background: rgba(18, 19, 20, 0.88);
+  background: rgba(9, 18, 31, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
 
 .map-cat-segmented {
-  --cat-base-bg: rgba(18, 19, 20, 0.88);
+  --cat-base-bg: rgba(9, 18, 31, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
@@ -1476,7 +1493,7 @@ a {
 .map-floating-bottom {
   position: relative;
   z-index: 2;
-  background: rgba(34, 37, 38, 0.92);
+  background: rgba(22, 36, 58, 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   pointer-events: auto;
@@ -2180,7 +2197,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  background: rgba(34, 37, 38, 0.72);
+  background: rgba(22, 36, 58, 0.78);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
@@ -2238,7 +2255,7 @@ a {
   display: none;
   flex-direction: column;
   gap: 10px;
-  background: rgba(34, 37, 38, 0.78);
+  background: rgba(22, 36, 58, 0.84);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
@@ -2349,7 +2366,7 @@ a {
 }
 
 .msg-row--ai .msg-bubble {
-  background: rgba(34, 37, 38, 0.72);
+  background: rgba(22, 36, 58, 0.78);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   color: var(--text-primary);
@@ -2491,7 +2508,7 @@ a {
   gap: 8px;
   padding: 6px 6px 6px 14px;
   align-items: center;
-  background: rgba(34, 37, 38, 0.72);
+  background: rgba(22, 36, 58, 0.78);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-radius: 20px;
@@ -2499,7 +2516,7 @@ a {
 }
 
 .chat-composer:focus-within {
-  background: rgba(44, 48, 51, 0.84);
+  background: rgba(30, 49, 77, 0.88);
   box-shadow: 0 0 0 2px var(--blue-main);
 }
 
@@ -2571,7 +2588,7 @@ a {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
-  background: rgba(34, 37, 38, 0.88);
+  background: rgba(22, 36, 58, 0.88);
   backdrop-filter: blur(22px) saturate(140%);
   -webkit-backdrop-filter: blur(22px) saturate(140%);
   pointer-events: auto;
@@ -2593,7 +2610,7 @@ a {
 
 .nav-pill-group .nav-item.is-active {
   color: var(--text-primary);
-  background: rgba(53, 58, 62, 0.92);
+  background: rgba(36, 58, 89, 0.94);
 }
 
 .nav-ai-fab {
@@ -2604,7 +2621,7 @@ a {
   border-radius: 50%;
   overflow: hidden;
   color: var(--text-primary);
-  background: rgba(34, 37, 38, 0.88);
+  background: rgba(22, 36, 58, 0.88);
   backdrop-filter: blur(22px) saturate(140%);
   -webkit-backdrop-filter: blur(22px) saturate(140%);
   pointer-events: auto;

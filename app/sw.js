@@ -1,4 +1,4 @@
-var CACHE_NAME = 'fsn-app-v11';
+var CACHE_NAME = 'fsn-app-v12';
 var CORE_ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,8 @@ var CORE_ASSETS = [
   './event-data.json',
   './manifest.json',
   './icon.svg',
+  './assets/fonts/Reyk.woff2',
+  './assets/fonts/Reyk-Italic.woff2',
   './assets/logo-white.svg',
   './assets/logo-color.svg',
   './assets/ai-agent.png',
