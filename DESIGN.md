@@ -2,49 +2,49 @@
 name: Formula Student Nordics
 description: Borderless dark monochrome mobile companion UI (Ambient Obsidian, Jet Black, Onyx, Graphite, Platinum, Ash) with four strict status colors and a floating frosted-glass navbar.
 colors:
-  bg-ambient: "#121314"
-  bg-shell: "#1A1A1A"
-  surface-recessed: "#121314"
-  surface-card: "#222526"
-  surface-card-hover: "#2C3033"
-  surface-elevated: "#353A3E"
-  accent-platinum: "#E0E0E0"
-  accent-ash: "#BFBFBF"
+  bg-ambient: "#08101C"
+  bg-shell: "#0E1A2B"
+  surface-recessed: "#09121F"
+  surface-card: "#16243A"
+  surface-card-hover: "#1E314D"
+  surface-elevated: "#243A59"
+  accent-platinum: "#FFFFFF"
+  accent-ash: "#D8E0EA"
   status-passed: "#34D399"
   status-progress: "#38A5F5"
   status-queued: "#FBBF24"
   status-not-started: "#F87171"
-  text-primary: "#E0E0E0"
-  text-secondary: "#BFBFBF"
-  text-muted: "#A6A8AA"
-  text-on-platinum: "#1A1A1A"
+  text-primary: "#FFFFFF"
+  text-secondary: "#D8E0EA"
+  text-muted: "#9FB0C4"
+  text-on-platinum: "#0E1A2B"
 typography:
   display:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', system-ui, sans-serif"
+    fontFamily: "'Reyk', Inter, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif"
     fontSize: "2.45rem"
     fontWeight: 800
     lineHeight: 1
     letterSpacing: "-0.015em"
   headline:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', system-ui, sans-serif"
+    fontFamily: "'Reyk', Inter, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif"
     fontSize: "1.24rem"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.025em"
   title:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', system-ui, sans-serif"
+    fontFamily: "'Reyk', Inter, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif"
     fontSize: "0.96rem"
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "0em"
   body:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', system-ui, sans-serif"
+    fontFamily: "'Reyk', Inter, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.45
     letterSpacing: "0em"
   label:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', system-ui, sans-serif"
+    fontFamily: "'Reyk', Inter, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
     lineHeight: 1.2
@@ -133,8 +133,8 @@ A restrained monochrome surface ladder paired with four high-signal status hues.
 
 ## Typography
 
-**Display Font:** `-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', system-ui, sans-serif`
-**Body Font:** `-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', system-ui, sans-serif`
+**Display Font:** `'Reyk', Inter, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif`
+**Body Font:** `'Reyk', Inter, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif`
 
 **Character:** Native system sans-serif tuned for crisp outdoor legibility at a raceway, using tight display tracking and tabular figures for live counts and schedules.
 
